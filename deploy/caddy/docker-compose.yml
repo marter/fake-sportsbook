@@ -14,6 +14,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - /srv/site:/srv/site:ro  # martinteran.me (see the martinteran.me repo)
+      - /srv/wyrd:/srv/wyrd:ro  # wyrd.martinteran.me (see the wyrd repo)
       - caddy_data:/data
       - caddy_config:/config
     networks:
