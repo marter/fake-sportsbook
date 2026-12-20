@@ -29,9 +29,17 @@ volunteer.martinteran.me {
 # Wyrd: a static card game, uploaded by the wyrd repo's deploy.sh.
 wyrd.martinteran.me {
 	encode zstd gzip
-	root * /srv/wyrd
-	file_server
-	header Cache-Control "public, max-age=300"
+
+	# Online play: WebSocket to the game server container (its own compose in the wyrd repo, on the `web` network).
+	handle /ws {
+		reverse_proxy wyrd-server:8787
+	}
+
+	handle {
+		root * /srv/wyrd
+		file_server
+		header Cache-Control "public, max-age=300"
+	}
 }
 
 # Personal site: static files uploaded by the martinteran.me repo's deploy.sh.
