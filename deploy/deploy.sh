@@ -24,8 +24,11 @@ docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env.prod up 
 cd /srv/caddy
 docker compose up -d
 # Right after Caddy is recreated its admin API takes a moment to answer, so retry instead of failing the deploy.
+# The Caddyfile is fed on stdin, not read from the bind mount: rsync replaces the file with a new one, and a
+# single-file bind mount keeps pointing at the old copy, so reloading from /etc/caddy/Caddyfile silently loads
+# stale config until the container is recreated.
 for i in \$(seq 1 10); do
-  docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile && break
+  docker compose exec -T caddy caddy reload --config /dev/stdin --adapter caddyfile < Caddyfile && break
   [ "\$i" = 10 ] && { echo "caddy reload kept failing"; exit 1; }
   sleep 3
 done
