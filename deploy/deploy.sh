@@ -23,7 +23,12 @@ cd $APP_DIR
 docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env.prod up -d --build --remove-orphans
 cd /srv/caddy
 docker compose up -d
-docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+# Right after Caddy is recreated its admin API takes a moment to answer, so retry instead of failing the deploy.
+for i in \$(seq 1 10); do
+  docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile && break
+  [ "\$i" = 10 ] && { echo "caddy reload kept failing"; exit 1; }
+  sleep 3
+done
 docker image prune -f >/dev/null
 REMOTE
 
