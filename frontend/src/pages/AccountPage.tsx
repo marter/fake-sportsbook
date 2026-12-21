@@ -4,6 +4,7 @@ import { useAuth } from "../auth/AuthContext";
 import { fetchLedger } from "../api/bets";
 import { formatMoney } from "../format";
 import { LedgerList } from "../LedgerList";
+import { TopUpHint } from "../TopUp";
 
 export function AccountPage() {
   const { me, logout } = useAuth();
@@ -27,6 +28,7 @@ export function AccountPage() {
           <dd>{formatMoney(me.balance_cents)}</dd>
         </div>
       </dl>
+      <TopUpHint />
       {me.is_admin && (
         <Link to="/admin" className="btn-link btn-secondary-link">
           Admin: manage users

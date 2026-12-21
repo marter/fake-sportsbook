@@ -53,7 +53,7 @@ export function LeaderboardPage() {
     <>
       <h1>Leaderboard</h1>
       <p className="hint">
-        Ranked by profit on settled bets. Starting money and admin adjustments don’t count.
+        Ranked by profit on settled bets. Starting money, daily top-ups and admin adjustments don’t count.
         {me?.is_admin && " As an admin, tap anyone to see their bets."}
       </p>
       {isLoading && <p className="page-loading">Loading…</p>}

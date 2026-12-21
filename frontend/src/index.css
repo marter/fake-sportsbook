@@ -1084,6 +1084,28 @@ button.btn-secondary.btn-danger-text:hover:not(:disabled) {
   padding: 6px 14px;
 }
 
+.topup-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+.topup-banner p {
+  margin: 0;
+}
+
+.topup-banner button {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 8px 16px;
+}
+
 .admin-verify {
   display: flex;
   flex-direction: column;

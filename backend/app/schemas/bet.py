@@ -78,3 +78,14 @@ class LedgerEntryRead(BaseModel):
     bet_id: uuid.UUID | None
     note: str | None
     created_at: datetime
+
+
+class TopUpStatusRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    available: bool
+    amount_cents: int
+    target_cents: int
+    open_stake_cents: int
+    next_available_at: datetime | None
+    reason: str | None

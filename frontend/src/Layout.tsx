@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext";
 import { formatMoney } from "./format";
 import { VerifyBanner } from "./VerifyBanner";
+import { TopUpBanner } from "./TopUp";
 import { BetSlipProvider, useBetSlip } from "./betslip/BetSlipContext";
 import { SlipBar } from "./betslip/SlipBar";
 
@@ -37,6 +38,7 @@ function Shell() {
       </header>
       <main className="page">
         <VerifyBanner />
+        <TopUpBanner />
         <Outlet />
       </main>
       <SlipBar />

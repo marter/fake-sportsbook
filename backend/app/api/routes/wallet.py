@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -6,7 +6,8 @@ from app.api.deps import get_current_user
 from app.core.db import get_db
 from app.models.ledger import LedgerEntry
 from app.models.user import User
-from app.schemas.bet import LedgerEntryRead
+from app.schemas.bet import LedgerEntryRead, TopUpStatusRead
+from app.services import topup
 
 router = APIRouter(prefix="/api/wallet", tags=["wallet"])
 
@@ -26,3 +27,24 @@ def ledger(
             .limit(limit)
         ).all()
     )
+
+
+@router.get("/topup", response_model=TopUpStatusRead)
+def topup_status(
+    db: Session = Depends(get_db), current: User = Depends(get_current_user)
+) -> topup.TopUpStatus:
+    """Whether the user can claim the daily top-up now (see services/topup.py for the rule)."""
+    return topup.status(db, current)
+
+
+@router.post("/topup", response_model=LedgerEntryRead)
+def claim_topup(
+    db: Session = Depends(get_db), current: User = Depends(get_current_user)
+) -> LedgerEntry:
+    try:
+        entry = topup.claim(db, current.id)
+    except topup.TopUpUnavailable as exc:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    db.commit()
+    return entry
