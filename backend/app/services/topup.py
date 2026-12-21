@@ -14,7 +14,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from sqlalchemy import DateTime, cast, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -48,13 +48,9 @@ def _open_stake_cents(db: Session, user_id: uuid.UUID) -> int:
 
 
 def _next_claim_at(db: Session, user_id: uuid.UUID, interval: timedelta) -> datetime | None:
-    """When the user may claim again, or None if they haven't claimed within `interval`.
-
-    Compared in the database: created_at is the DB server's now() without a time zone.
-    """
-    last_claim = cast(func.max(LedgerEntry.created_at), DateTime(timezone=True))
+    """When the user may claim again, or None if they haven't claimed within `interval`."""
     return db.scalar(
-        select(last_claim + interval).where(
+        select(func.max(LedgerEntry.created_at) + interval).where(
             LedgerEntry.user_id == user_id,
             LedgerEntry.kind == LedgerKind.DAILY_TOPUP,
             LedgerEntry.created_at > func.now() - interval,
