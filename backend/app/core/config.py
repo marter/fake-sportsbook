@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     starting_balance_cents: int = 100_000
     # Registration closes once this many accounts exist. Keeps the public site to friends.
     max_users: int = 5
+    # Daily top-up: once every `topup_interval_hours`, a player whose balance plus stakes in
+    # open bets is under `topup_target_cents` can claim the difference ($100 by default).
+    topup_target_cents: int = 10_000
+    topup_interval_hours: int = 24
 
     # Email verification. New accounts must verify before betting; unverified accounts
     # are deleted after `unverified_account_ttl_hours` so they don't hold a sign-up slot.

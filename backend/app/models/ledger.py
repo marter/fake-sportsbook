@@ -15,6 +15,8 @@ class LedgerKind(enum.StrEnum):
     BET_PAYOUT = "bet_payout"
     BET_REFUND = "bet_refund"
     ADMIN_ADJUSTMENT = "admin_adjustment"
+    # Free play money for players who've run low (services/topup.py). Not betting profit.
+    DAILY_TOPUP = "daily_topup"
 
 
 class LedgerEntry(UUIDPrimaryKeyMixin, TimestampMixin, Base):

@@ -7,6 +7,7 @@ const KIND_LABEL: Record<LedgerKind, string> = {
   bet_payout: "Bet won",
   bet_refund: "Bet refunded",
   admin_adjustment: "Adjusted by admin",
+  daily_topup: "Daily top-up",
 };
 
 export function LedgerList({ entries }: { entries: LedgerEntry[] }) {

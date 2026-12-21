@@ -57,6 +57,12 @@ npm run dev
   `STARTING_BALANCE_CENTS` (default $1,000). Every balance change writes a `LedgerEntry`
   (via `app/services/wallet.py`) while holding a row lock on the user, so a user's ledger
   always sums to their balance and concurrent bets can't overspend.
+- **Daily top-up**: so a player who has lost their bankroll isn't stuck. Once every
+  `TOPUP_INTERVAL_HOURS` (24), a verified player whose balance plus stakes in open bets is
+  under `TOPUP_TARGET_CENTS` ($100) can claim the difference, from a banner that appears at
+  the top of every page (`services/topup.py`). It's a `daily_topup` ledger entry paid under
+  the user row lock, so concurrent claims pay once. The leaderboard ranks by bet results, so
+  top-ups never count as profit.
 - **Email verification**: new accounts get a single-use link (24h, stored hashed) and can't
   bet until they click it; resends are limited to 1/minute and 5/day. Accounts that never
   verify are deleted after 48 hours so they don't hold one of the `MAX_USERS` slots. Emails
@@ -111,6 +117,6 @@ npm run dev
 3. ~~Betting: wallet ledger, bet placement with row locking and line-move checks, bet slip,
    admin balance adjustments~~
 4. ~~Settlement: scores (short cache, only for started games with pending bets), grading, payouts~~
-5. Polish: ~~leaderboard~~, daily top-up, PWA
+5. Polish: ~~leaderboard~~, ~~daily top-up~~, PWA
 
 Deployment: one Lightsail server with Docker Compose and Caddy. See `deploy/README.md`.

@@ -76,7 +76,8 @@ export type LedgerKind =
   | "bet_stake"
   | "bet_payout"
   | "bet_refund"
-  | "admin_adjustment";
+  | "admin_adjustment"
+  | "daily_topup";
 
 export interface LedgerEntry {
   id: string;
@@ -86,6 +87,16 @@ export interface LedgerEntry {
   bet_id: string | null;
   note: string | null;
   created_at: string;
+}
+
+/** GET /api/wallet/topup: whether the daily top-up can be claimed now. */
+export interface TopUpStatus {
+  available: boolean;
+  amount_cents: number;
+  target_cents: number;
+  open_stake_cents: number;
+  next_available_at: string | null;
+  reason: string | null;
 }
 
 export interface AdminUser {
